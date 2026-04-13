@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magus Elaina - 纯 HTML 复刻</title>
+  <style>
+    :root {
+      --bg: #080b16;
+      --card: #111834;
+      --text: #e8ecff;
+      --muted: #9ba7d8;
+      --primary: #8ea2ff;
+      --line: #293460;
+      --glow: rgba(142, 162, 255, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", "PingFang SC", sans-serif; background: radial-gradient(1200px 700px at 80% -10%, #1f2f73 0%, transparent 60%), var(--bg); color: var(--text); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: min(980px, 92vw); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; backdrop-filter: blur(10px); background: rgba(8, 11, 22, 0.75); border-bottom: 1px solid var(--line); z-index: 10; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { font-weight: 700; letter-spacing: .5px; }
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero { padding: 72px 0 44px; }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: 0 16px 40px rgba(0,0,0,.38), 0 0 32px var(--glow) inset; }
+    .tag { color: var(--muted); font-size: 13px; letter-spacing: .8px; text-transform: uppercase; }
+    h1 { margin: 10px 0 10px; font-size: clamp(30px, 6vw, 46px); line-height: 1.1; }
+    .desc { color: var(--muted); max-width: 64ch; line-height: 1.8; }
+    .cta { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line); padding: 10px 14px; border-radius: 999px; background: #0f1530; }
+    .btn.primary { background: var(--primary); color: #0c1021; border-color: transparent; font-weight: 600; }
+
+    section { padding: 16px 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .panel { grid-column: span 12; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .panel h2 { margin: 0 0 10px; font-size: 20px; }
+    .panel p, .panel li { color: var(--muted); line-height: 1.8; }
+
+    .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+    .timeline li { padding: 0 0 18px 14px; position: relative; }
+    .timeline li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); position: absolute; left: -6px; top: 7px; box-shadow: 0 0 0 4px rgba(142,162,255,.18); }
+
+    footer { padding: 28px 0 36px; color: var(--muted); font-size: 14px; }
+
+    @media (min-width: 800px) {
+      .panel.half { grid-column: span 6; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="logo">magus.elaina.vin / HTML Clone</div>
+      <nav class="nav">
+        <a href="#about">关于</a>
+        <a href="#links">链接</a>
+        <a href="#timeline">时间线</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <article class="hero-card">
+        <div class="tag">Pure HTML Rebuild</div>
+        <h1>魔女与星辉感的个人主页风格复刻</h1>
+        <p class="desc">
+          这是一个“仅用纯 HTML（含内联 CSS）”实现的单页复刻版本，保持深色、发光、二次元个人站的视觉气质，
+          并整理为介绍、外链与时间线三个区块。你可以直接把本文件部署到任何静态托管平台。
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#about">查看内容</a>
+          <a class="btn" href="#links">快速跳转链接</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid" id="about">
+      <article class="panel half">
+        <h2>关于页面</h2>
+        <p>
+          本页面以“魔法/星空/冷色霓虹”为核心设计语言，强调居中布局、轻卡片边框、细腻阴影与高可读性排版。
+          内容结构沿用个人主页常见信息分区，便于后续替换成真实资料。
+        </p>
+      </article>
+
+      <article class="panel half" id="links">
+        <h2>常用链接</h2>
+        <ul class="links">
+          <li><a href="#">主页</a></li>
+          <li><a href="#">博客</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Bilibili / 社交媒体</a></li>
+          <li><a href="#">联系邮箱</a></li>
+        </ul>
+      </article>
+
+      <article class="panel" id="timeline">
+        <h2>站点时间线</h2>
+        <ul class="timeline">
+          <li>
+            <strong>v1.0</strong>
+            <p>搭建纯 HTML 单页版本，完成视觉基调与信息分块。</p>
+          </li>
+          <li>
+            <strong>v1.1</strong>
+            <p>补充导航锚点、响应式布局与按钮交互样式。</p>
+          </li>
+          <li>
+            <strong>v1.2</strong>
+            <p>可按需替换文案、链接和时间线为原站完整内容。</p>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© 2026 Magus Elaina Fan-Made HTML Replica.</div>
+  </footer>
+</body>
+</html>
